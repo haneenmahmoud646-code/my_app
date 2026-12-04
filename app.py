@@ -171,19 +171,24 @@ if menu == "📄 خروج مريض":
             st.session_state.patients = [p for p in st.session_state.patients if p["الاسم"] != selected]
             st.session_state.last_discharge = {"patient": patient, "notes": notes}
             st.success(f"تم خروج المريض {selected} بنجاح")
-
-        if st.session_state.last_discharge is not None:
+       if st.session_state.last_discharge is not None:
             st.info("تم تجهيز تقرير الخروج - اضغط تحميل")
+            p = st.session_state.last_discharge['patient']
+            safe_name = str(p['الاسم']).encode('latin-1', 'ignore').decode('latin-1')
+            safe_diag = str(p['التشخيص']).encode('latin-1', 'ignore').decode('latin-1')
+            safe_notes = str(st.session_state.last_discharge['notes']).encode('latin-1', 'ignore').decode('latin-1')
             pdf = FPDF()
             pdf.add_page()
             pdf.set_font("Helvetica", "B", 16)
             pdf.cell(0, 10, "Hospital Discharge Report", new_x="LMARGIN", new_y="NEXT", align="C")
             pdf.set_font("Helvetica", "", 12)
-            pdf.cell(0, 10, f"Patient: {st.session_state.last_discharge['patient']['الاسم']}", new_x="LMARGIN", new_y="NEXT")
-            pdf.cell(0, 10, f"Age: {st.session_state.last_discharge['patient']['العمر']}", new_x="LMARGIN", new_y="NEXT")
-            pdf.cell(0, 10, f"Diagnosis: {st.session_state.last_discharge['patient']['التشخيص']}", new_x="LMARGIN", new_y="NEXT")
-            pdf.cell(0, 10, f"Notes: {notes}", new_x="LMARGIN", new_y="NEXT")
+            pdf.cell(0, 10, f"Patient: {safe_name}", new_x="LMARGIN", new_y="NEXT")
+            pdf.cell(0, 10, f"Age: {p['العمر']}", new_x="LMARGIN", new_y="NEXT")
+            pdf.cell(0, 10, f"Diagnosis: {safe_diag}", new_x="LMARGIN", new_y="NEXT")
+            pdf.cell(0, 10, f"Notes: {safe_notes}", new_x="LMARGIN", new_y="NEXT")
             pdf_bytes = bytes(pdf.output())
-            st.download_button("⬇️ تحميل تقرير PDF", data=pdf_bytes, file_name="discharge.pdf", mime="application/pdf")
+            st.download_button("⬇️ تحميل تقرير PDF", data=pdf_bytes, file_name="discharge.pdf", mime="application/pdf") 
+            
+
                 
         
