@@ -107,3 +107,31 @@ if menu == "🏠 الرئيسية":
         st.info("لا يوجد مرضى حالياً - أضف أول مريض من القايمة")
     else:
         st.dataframe(st.session_state.patients)
+        # ---------------------------------------------------------
+# 5. إضافة مريض جديد
+# ---------------------------------------------------------
+if menu == "➕ إضافة مريض":
+    st.subheader("➕ إضافة مريض جديد")
+    with st.form("add_patient_form"):
+        p_name = st.text_input("اسم المريض")
+        p_age = st.number_input("العمر", min_value=0, max_value=120, value=25)
+        p_phone = st.text_input("رقم التليفون")
+        p_disease = st.text_input("التشخيص / المرض")
+        p_room = st.text_input("رقم الغرفة", value="101")
+        submit = st.form_submit_button("💾 حفظ المريض")
+
+        if submit:
+            if p_name == "":
+                st.error("من فضلك اكتب اسم المريض الأول")
+            else:
+                new_patient = {
+                    "الاسم": p_name,
+                    "العمر": p_age,
+                    "التليفون": p_phone,
+                    "التشخيص": p_disease,
+                    "الغرفة": p_room,
+                }
+                st.session_state.patients.append(new_patient)
+                st.success(f"تم إضافة المريض {p_name} بنجاح ✅")
+                st.balloons()
+        
