@@ -21,7 +21,6 @@ st.set_page_config(
 
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = False
-    def apply_custom_css():
     if st.session_state.dark_mode:
         bg_color = "#0E1117"
         card_bg = "#1A2234"
@@ -73,7 +72,7 @@ if "last_discharge" not in st.session_state:
 # ---------------------------------------------------------
 # 3. القايمة الجانبية و العنوان
 # ---------------------------------------------------------
-apply_custom_css()
+#apply_custom_css()
 
 with st.sidebar:
     st.title("🏥 Smart Hospital")
