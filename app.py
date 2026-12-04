@@ -153,5 +153,37 @@ if menu == "💊 الصيدلية":
                     st.rerun()
                 else:
                     st.error("الدواء خلص من المخزون!")
+                    # ---------------------------------------------------------
+# 7. خروج مريض و تقرير PDF
+# ---------------------------------------------------------
+if menu == "📄 خروج مريض":
+    st.subheader("📄 خروج مريض و طباعة التقرير")
+
+    if len(st.session_state.patients) == 0:
+        st.warning("لا يوجد مرضى لخروجهم")
+    else:
+        names = [p["الاسم"] for p in st.session_state.patients]
+        selected = st.selectbox("اختر المريض:", names)
+        notes = st.text_area("ملاحظات الطبيب عند الخروج", value="تم شفاء المريض بحمد الله و يمكنه الخروج")
+
+        if st.button("✅ تأكيد الخروج و إنشاء تقرير"):
+            patient = [p for p in st.session_state.patients if p["الاسم"] == selected][0]
+            st.session_state.patients = [p for p in st.session_state.patients if p["الاسم"] != selected]
+            st.session_state.last_discharge = {"patient": patient, "notes": notes}
+            st.success(f"تم خروج المريض {selected} بنجاح")
+
+        if st.session_state.last_discharge is not None:
+            st.info("تم تجهيز تقرير الخروج - اضغط تحميل")
+            pdf = FPDF()
+            pdf.add_page()
+            pdf.set_font("Helvetica", "B", 16)
+            pdf.cell(0, 10, "Hospital Discharge Report", new_x="LMARGIN", new_y="NEXT", align="C")
+            pdf.set_font("Helvetica", "", 12)
+            pdf.cell(0, 10, f"Patient: {st.session_state.last_discharge['patient']['الاسم']}", new_x="LMARGIN", new_y="NEXT")
+            pdf.cell(0, 10, f"Age: {st.session_state.last_discharge['patient']['العمر']}", new_x="LMARGIN", new_y="NEXT")
+            pdf.cell(0, 10, f"Diagnosis: {st.session_state.last_discharge['patient']['التشخيص']}", new_x="LMARGIN", new_y="NEXT")
+            pdf.cell(0, 10, f"Notes: {notes}", new_x="LMARGIN", new_y="NEXT")
+            pdf_bytes = bytes(pdf.output())
+            st.download_button("⬇️ تحميل تقرير PDF", data=pdf_bytes, file_name="discharge.pdf", mime="application/pdf")
                 
         
