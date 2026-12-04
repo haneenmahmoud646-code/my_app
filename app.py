@@ -134,4 +134,24 @@ if menu == "➕ إضافة مريض":
                 st.session_state.patients.append(new_patient)
                 st.success(f"تم إضافة المريض {p_name} بنجاح ✅")
                 st.balloons()
+                # ---------------------------------------------------------
+# 6. الصيدلية - عرض الأدوية و الشراء
+# ---------------------------------------------------------
+if menu == "💊 الصيدلية":
+    st.subheader("💊 الصيدلية")
+    st.write("الأدوية المتوفرة في المستشفى:")
+
+    for med in st.session_state.medicines:
+        col1, col2 = st.columns([3, 1])
+        with col1:
+            st.markdown(f'<div class="medical-card"><b>{med["name"]}</b> - السعر: {med["price"]} جنيه - المتوفر: {med["stock"]}</div>', unsafe_allow_html=True)
+        with col2:
+            if st.button(f"شراء {med['name']}", key=f"buy_{med['name']}"):
+                if med["stock"] > 0:
+                    med["stock"] -= 1
+                    st.success(f"تم شراء {med['name']} ✅")
+                    st.rerun()
+                else:
+                    st.error("الدواء خلص من المخزون!")
+                
         
