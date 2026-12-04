@@ -70,3 +70,22 @@ if "medicines" not in st.session_state:
 
 if "last_discharge" not in st.session_state:
     st.session_state.last_discharge = None
+# ---------------------------------------------------------
+# 3. القايمة الجانبية و العنوان
+# ---------------------------------------------------------
+apply_custom_css()
+
+with st.sidebar:
+    st.title("🏥 Smart Hospital")
+    st.write("نظام المستشفى الذكي")
+    if st.button("🌙 / ☀️ تبديل الوضع الليلي"):
+        st.session_state.dark_mode = not st.session_state.dark_mode
+        st.rerun()
+
+    menu = st.radio(
+        "اختر الصفحة:",
+        ["🏠 الرئيسية", "➕ إضافة مريض", "💊 الصيدلية", "📄 خروج مريض"]
+    )
+
+st.title("Smart Hospital System")
+st.markdown('<div class="medical-card">أهلاً بيك في نظام المستشفى الذكي - لإدارة المرضى و الأدوية و تقارير الخروج</div>', unsafe_allow_html=True)    
