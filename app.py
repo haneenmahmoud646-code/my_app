@@ -21,3 +21,33 @@ st.set_page_config(
 
 if "dark_mode" not in st.session_state:
     st.session_state.dark_mode = False
+    def apply_custom_css():
+    if st.session_state.dark_mode:
+        bg_color = "#0E1117"
+        card_bg = "#1A2234"
+        text_color = "#F0F4F8"
+        border_color = "#2B3B55"
+        accent_blue = "#3B82F6"
+        input_bg = "#111A2B"
+        muted = "#9DB2CE"
+    else:
+        bg_color = "#F4F8FB"
+        card_bg = "#FFFFFF"
+        text_color = "#0F2942"
+        border_color = "#D0E2F2"
+        accent_blue = "#0066CC"
+        input_bg = "#FFFFFF"
+        muted = "#64748B"
+
+    st.markdown(f"""
+    <style>
+    .stApp {{ background-color: {bg_color}; color: {text_color}; }}
+    .medical-card {{
+        background-color: {card_bg};
+        border: 1px solid {border_color};
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 15px;
+    }}
+    </style>
+    """, unsafe_allow_html=True)
