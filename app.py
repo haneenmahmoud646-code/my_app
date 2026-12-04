@@ -88,4 +88,22 @@ with st.sidebar:
     )
 
 st.title("Smart Hospital System")
-st.markdown('<div class="medical-card">أهلاً بيك في نظام المستشفى الذكي - لإدارة المرضى و الأدوية و تقارير الخروج</div>', unsafe_allow_html=True)    
+st.markdown('<div class="medical-card">أهلاً بيك في نظام المستشفى الذكي - لإدارة المرضى و الأدوية و تقارير الخروج</div>', unsafe_allow_html=True)
+# ---------------------------------------------------------
+# 4. الصفحة الرئيسية - لوحة الاحصائيات
+# ---------------------------------------------------------
+if menu == "🏠 الرئيسية":
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        st.markdown(f'<div class="medical-card"><h3>👥 المرضى</h3><h2>{len(st.session_state.patients)}</h2></div>', unsafe_allow_html=True)
+    with col2:
+        st.markdown(f'<div class="medical-card"><h3>💊 الأدوية</h3><h2>{len(st.session_state.medicines)}</h2></div>', unsafe_allow_html=True)
+    with col3:
+        total_stock = sum(m["stock"] for m in st.session_state.medicines)
+        st.markdown(f'<div class="medical-card"><h3>📦 المخزون</h3><h2>{total_stock}</h2></div>', unsafe_allow_html=True)
+
+    st.subheader("قائمة المرضى الحاليين")
+    if len(st.session_state.patients) == 0:
+        st.info("لا يوجد مرضى حالياً - أضف أول مريض من القايمة")
+    else:
+        st.dataframe(st.session_state.patients)
