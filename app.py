@@ -51,3 +51,22 @@ if "dark_mode" not in st.session_state:
     }}
     </style>
     """, unsafe_allow_html=True)
+    # ---------------------------------------------------------
+# 2. تجهيز البيانات - المرضى و الادوية
+# ---------------------------------------------------------
+def get_arabic_text(text):
+    reshaped = arabic_reshaper.reshape(str(text))
+    return get_display(reshaped)
+
+if "patients" not in st.session_state:
+    st.session_state.patients = []
+
+if "medicines" not in st.session_state:
+    st.session_state.medicines = [
+        {"name": "Paracetamol", "price": 25, "stock": 100},
+        {"name": "Amoxicillin", "price": 45, "stock": 50},
+        {"name": "Ibuprofen", "price": 30, "stock": 80},
+    ]
+
+if "last_discharge" not in st.session_state:
+    st.session_state.last_discharge = None
