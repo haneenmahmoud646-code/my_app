@@ -1,5 +1,5 @@
-important os
-important htm1
+import os
+import htm1
 from datetime import datetime
 import arabic_reshaper
 from bidi.algorithm import get_display
